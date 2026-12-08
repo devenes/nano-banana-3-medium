@@ -1,12 +1,12 @@
-# Nano Banana 3 (`gemini-nano-banana-3`) on Vertex AI
+# Nano Banana 3 (`gemini-nano-banana-3`) on Gemini Enterprise Agent Platform
 
-Hands-on code examples and Medium article draft demonstrating **Nano Banana 3** (`gemini-nano-banana-3`) via the `google-genai` Python SDK on Google Cloud Vertex AI using Application Default Credentials (ADC).
+Hands-on code examples and Medium article draft demonstrating **Nano Banana 3** (`gemini-nano-banana-3`) via the `google-genai` Python SDK on Google Cloud's Gemini Enterprise Agent Platform (formerly Vertex AI) using Application Default Credentials (ADC).
 
 ## Prerequisites
 
 - Python 3.11+
 - Google Cloud CLI (`gcloud`)
-- A Google Cloud project with the Vertex AI API (`aiplatform.googleapis.com`) enabled
+- A Google Cloud project with the Gemini Enterprise Agent Platform API (`aiplatform.googleapis.com`) enabled
 
 ## Setup
 
@@ -32,7 +32,7 @@ python examples/04_transparent_sticker_and_font.py
 python examples/05_live_editable_svg.py
 ```
 
-- `examples/client.py`: Vertex AI client init (`vertexai=True`), `429 RESOURCE_EXHAUSTED` exponential backoff helper (`with_retry`), and image saving helper.
+- `examples/client.py`: Gemini Enterprise Agent Platform client init (`enterprise=True`), `429 RESOURCE_EXHAUSTED` exponential backoff helper (`with_retry`), and image saving helper.
 - `examples/01_base_and_multiturn_edit.py`: Base image generation + iterative multi-turn edit (`01_step1_base.png`, `01_step2_refined.png`).
 - `examples/02_object_isolation_and_hex.py`: Object isolation and exact `#HEX` recoloring (`02_hex_recolor.png`).
 - `examples/03_layer_decomposition.py`: Splitting a composite image into background, subject, and text layers (`03_composite.png`, `03_layer_*.png`).

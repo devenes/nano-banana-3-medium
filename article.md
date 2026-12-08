@@ -1,4 +1,4 @@
-# Moving Beyond One-Shot Prompts: Building Iterative, Layer-Aware Image Workflows with Nano Banana 3 on Vertex AI
+# Moving Beyond One-Shot Prompts: Building Iterative, Layer-Aware Image Workflows with Nano Banana 3 on Gemini Enterprise Agent Platform
 
 *A hands-on guide to `gemini-nano-banana-3` using the `google-genai` Python SDK, Application Default Credentials, native RGBA transparency, layer decomposition, and live editable SVGs.*
 
@@ -12,13 +12,13 @@ If you have ever wired an image generation model into a product UI, design pipel
 
 Change the color of a product bottle, nudge a headline font, or swap a mascot's accessory, and a traditional flat-pixel model often shifts the camera angle, alters the desk texture, or warps adjacent typography. Worse, flat raster outputs lock downstream tooling out of basic layer operations. You cannot hide a foreground object to reveal the backdrop, export an alpha-transparent sticker without matting halos, or update a label's copy in the browser without re-invoking the model.
 
-**Nano Banana 3** (`gemini-nano-banana-3`) addresses this shift directly. Instead of treating image synthesis as a single roll of the dice, it treats generation and editing as an iterative, component-aware workflow exposed through the `google-genai` SDK and Vertex AI.
+**Nano Banana 3** (`gemini-nano-banana-3`) addresses this shift directly. Instead of treating image synthesis as a single roll of the dice, it treats generation and editing as an iterative, component-aware workflow exposed through the `google-genai` SDK and **Gemini Enterprise Agent Platform** (formerly Vertex AI).
 
 ---
 
 ## What's New in Nano Banana 3 (`gemini-nano-banana-3`)
 
-Generally available via **Vertex AI** and the **Gemini API** (at the same base pricing tier as Nano Banana 2.1 across `1K`, `2K`, and `4K`), as well as **Google AI Studio** and **Google Antigravity**, `gemini-nano-banana-3` introduces six major capabilities for builders:
+Generally available via the **Gemini for business API** on **Gemini Enterprise Agent Platform** and the **Gemini API** (at the same base pricing tier as Nano Banana 2.1 across `1K`, `2K`, and `4K`), as well as **Google AI Studio** and **Google Antigravity**, `gemini-nano-banana-3` introduces six major capabilities for builders:
 
 1. **Object Isolation & Spatial Precision:** Understands individual subjects and generates segmentation boundaries so a single object can be isolated and edited while the surrounding scene remains intact. This enables tap-to-select, annotate-to-edit, and drag-and-drop UIs.
 2. **Layer Decomposition:** Splits a composite image into separate `background`, `objects`, and `text` layers and intelligently inpaints what was occluded behind each element.
@@ -29,7 +29,7 @@ Generally available via **Vertex AI** and the **Gemini API** (at the same base p
 
 ---
 
-## Vertex AI Setup (No Static API Keys)
+## Gemini Enterprise Agent Platform Setup (No Static API Keys)
 
 All five scripts and generated assets live in the companion repository: [github.com/devenes/nano-banana-3-medium](https://github.com/devenes/nano-banana-3-medium).
 
@@ -58,10 +58,11 @@ python examples/01_base_and_multiturn_edit.py
 
 Executing the script from `examples/` puts the `examples/` directory on `sys.path[0]`, so `from client import ...` resolves cleanly without extra packaging or `PYTHONPATH` configuration.
 
-### Two Vertex AI Gotchas
+### Gemini for business API Gotchas & SDK Notes
 
-During live testing against Vertex AI with `google-genai==3.8.0`, two behaviors stood out:
+During live testing against the Gemini for business API with `google-genai==3.8.0`, these behaviors stood out:
 
+* **Client initialization (`enterprise=True`):** `enterprise=True` is the current spelling in `google-genai >= 2.20.0`, while `vertexai=True` remains backward-compatible.
 * **Explicit PNG output:** Set `output_mime_type="image/png"` inside `types.ImageConfig` whenever saving `.png` files. Without it, the endpoint defaults to returning `image/jpeg` bytes on opaque scenes.
 * **Burst rate limits (`429 RESOURCE_EXHAUSTED`):** Firing back-to-back image calls in a single script can hit pay-as-you-go burst limits. Wrapping calls in exponential backoff keeps multi-step pipelines reliable.
 * **Endpoint routing:** `GOOGLE_CLOUD_LOCATION` defaults to `global` and can be switched to a regional endpoint (such as `us-central1`) when regional compliance or quota routing requires it.
@@ -69,7 +70,7 @@ During live testing against Vertex AI with `google-genai==3.8.0`, two behaviors 
 Here is the shared `examples/client.py` helper used across all five walkthrough scripts:
 
 ```python
-"""Shared Vertex AI client and asset helpers for Nano Banana 3 examples."""
+"""Shared Gemini Enterprise Agent Platform client and asset helpers."""
 
 import os
 import time
@@ -86,16 +87,16 @@ ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def get_client() -> genai.Client:
-    """Initialize a Vertex AI GenAI client using Application Default Credentials."""
+    """Initialize a Gemini Enterprise Agent Platform client using ADC."""
     return genai.Client(
-        vertexai=True,
+        enterprise=True,
         project=os.environ["GOOGLE_CLOUD_PROJECT"],
         location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"),
     )
 
 
 def with_retry(fn, *args, retries: int = 4, base_delay: float = 10.0, **kwargs):
-    """Retry transient Vertex AI 429 RESOURCE_EXHAUSTED errors with backoff."""
+    """Retry transient 429 RESOURCE_EXHAUSTED errors with exponential backoff."""
     for attempt in range(retries + 1):
         try:
             return fn(*args, **kwargs)
@@ -360,7 +361,7 @@ print(f"Saved {final_path.name}: mode={img.mode}, size={img.size}, alpha={alpha_
 
 ### 5. Live Editable Layered Vectors (`SVG_LAYERING`)
 
-When you need infinitely scalable packaging labels, UI badges, or copy that can be localized without calling the model again, pass `task=types.ImageTask.SVG_LAYERING` inside `types.ImageConfig`. On Vertex AI, `gemini-nano-banana-3` returns both the raw `image/svg+xml` payload and a rasterized `image/png` preview in `response.parts`.
+When you need infinitely scalable packaging labels, UI badges, or copy that can be localized without calling the model again, pass `task=types.ImageTask.SVG_LAYERING` inside `types.ImageConfig`. On the Gemini for business API, `gemini-nano-banana-3` returns both the raw `image/svg+xml` payload and a rasterized `image/png` preview in `response.parts`.
 
 ```python
 """Example 05: Layered vector (SVG) generation with live editable <text>."""
@@ -425,7 +426,7 @@ The output is a clean 157-line, 7,154-byte SVG containing named `<g>` layer grou
 
 ## Production Readiness on Google Cloud
 
-Before shipping Nano Banana 3 workflows to production, keep these three Vertex AI architectural practices in mind:
+Before shipping Nano Banana 3 workflows to production, keep these three Gemini Enterprise Agent Platform architectural practices in mind:
 
 1. **Two-Stage Resolution & Upscaling (`1K`/`2K` to `4K`/`8K`):** Draft and iterate at native `1K` or `2K` resolutions during interactive multi-turn editing to minimize latency and cost. Once your composition and layers are approved, run an upscaling pass up to `4K` or `8K` (the `google-genai==3.8.0` SDK exposes `types.ImageTask.UPSCALE` alongside `"4K"` and `"8K"` size options in `types.ImageConfig`) for print or hero delivery.
 2. **Enterprise IAM, Governance & Quotas:** Authenticate via Application Default Credentials locally and Workload Identity Federation or service accounts in Cloud Run and GKE; never embed static API keys in app containers. Use `GOOGLE_CLOUD_LOCATION="global"` for dynamic routing or pin a specific region (such as `us-central1`) for data-residency policies, and wrap bursty generation pipelines with `429 RESOURCE_EXHAUSTED` exponential backoff.
@@ -451,7 +452,7 @@ Pre-Publish Checklist for Medium (remove this comment block before publishing):
    - Example 3: 03_composite.png on top, then 03_layer_background.png | 03_layer_subject_checkerboard.png | 03_layer_text_checkerboard.png
    - Example 4: 04_badge_initial_checkerboard.png | 04_transparent_asset_checkerboard.png
 3. Add 5 Medium topics before publishing:
-   Google Cloud, Vertex AI, Artificial Intelligence, Python, Generative AI
-4. SEO Title: Nano Banana 3 on Vertex AI: Layer Splitting, RGBA & Editable SVGs
-   SEO Description: Hands-on Python guide to gemini-nano-banana-3 on Vertex AI covering multi-turn edits, #HEX isolation, layer decomposition, transparent PNGs, and live SVGs.
+   Google Cloud, Gemini Enterprise Agent Platform, Artificial Intelligence, Python, Generative AI
+4. SEO Title: Nano Banana 3 on Gemini Enterprise Agent Platform: Layer Splitting, RGBA & Editable SVGs
+   SEO Description: Hands-on Python guide to gemini-nano-banana-3 on Gemini Enterprise Agent Platform covering multi-turn edits, #HEX isolation, layer decomposition, transparent PNGs, and live SVGs.
 -->

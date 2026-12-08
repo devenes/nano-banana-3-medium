@@ -1,4 +1,4 @@
-"""Shared Vertex AI client and asset helpers for Nano Banana 3 examples."""
+"""Shared Gemini Enterprise Agent Platform client and asset helpers."""
 
 import os
 import time
@@ -15,16 +15,16 @@ ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def get_client() -> genai.Client:
-    """Initialize a Vertex AI GenAI client using Application Default Credentials."""
+    """Initialize a Gemini Enterprise Agent Platform client using ADC."""
     return genai.Client(
-        vertexai=True,
+        enterprise=True,
         project=os.environ["GOOGLE_CLOUD_PROJECT"],
         location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"),
     )
 
 
 def with_retry(fn, *args, retries: int = 4, base_delay: float = 10.0, **kwargs):
-    """Retry transient Vertex AI 429 RESOURCE_EXHAUSTED errors with backoff."""
+    """Retry transient 429 RESOURCE_EXHAUSTED errors with exponential backoff."""
     for attempt in range(retries + 1):
         try:
             return fn(*args, **kwargs)
