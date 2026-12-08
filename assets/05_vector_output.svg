@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700');@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600');@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700');</style>
+
+    
+    <radialGradient id="bg-grad" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#FBF7EE" />
+      <stop offset="65%" stop-color="#F2E8D5" />
+      <stop offset="100%" stop-color="#E4D5BC" />
+    </radialGradient>
+
+    
+    <linearGradient id="label-wrap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E4D5BD" />
+      <stop offset="12%" stop-color="#F6EEDF" />
+      <stop offset="50%" stop-color="#FFFDF8" />
+      <stop offset="88%" stop-color="#F6EEDF" />
+      <stop offset="100%" stop-color="#E4D5BD" />
+    </linearGradient>
+
+    
+    <linearGradient id="espresso-wrap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19100C" />
+      <stop offset="22%" stop-color="#2B1C15" />
+      <stop offset="50%" stop-color="#36241B" />
+      <stop offset="78%" stop-color="#2B1C15" />
+      <stop offset="100%" stop-color="#19100C" />
+    </linearGradient>
+
+    
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A8431D" />
+      <stop offset="20%" stop-color="#C85828" />
+      <stop offset="50%" stop-color="#D96832" />
+      <stop offset="80%" stop-color="#C85828" />
+      <stop offset="100%" stop-color="#A8431D" />
+    </linearGradient>
+
+    
+    <linearGradient id="sun-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8D254" />
+      <stop offset="52%" stop-color="#EE912E" />
+      <stop offset="100%" stop-color="#C94A22" />
+    </linearGradient>
+
+    
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B87A2B" />
+      <stop offset="50%" stop-color="#E3A84B" />
+      <stop offset="100%" stop-color="#B87A2B" />
+    </linearGradient>
+
+    
+    <filter id="badge-shadow" filterUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#2B1A10" flood-opacity="0.18" />
+    </filter>
+
+    
+    <clipPath id="sunrise-medallion-clip">
+      <circle cx="500" cy="472" r="109" />
+    </clipPath>
+
+    
+    <path id="solaris-arc" d="M 245 322 Q 500 232 755 322" />
+    <path id="coldbrew-arc" d="M 240 658 Q 500 710 760 658" />
+    <path id="subtext-arc" d="M 275 745 Q 500 793 725 745" />
+  </defs>
+
+  
+  <g id="background">
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#bg-grad)" />
+    <rect x="36" y="36" width="928" height="928" rx="18" fill="none" stroke="#D5C4A8" stroke-width="1.5" opacity="0.7" />
+    <rect x="48" y="48" width="904" height="904" rx="12" fill="none" stroke="#D5C4A8" stroke-width="0.75" opacity="0.5" />
+  </g>
+
+  
+  <g id="badge" filter="url(#badge-shadow)">
+    
+    <path d="M 205 215 Q 500 135 795 215 L 795 778 Q 500 858 205 778 Z" fill="url(#espresso-wrap-grad)" />
+
+    
+    <path d="M 223 230 Q 500 153 777 230 L 777 762 Q 500 839 223 762 Z" fill="url(#label-wrap-grad)" />
+
+    
+    <path d="M 237 243 Q 500 169 763 243 L 763 749 Q 500 823 237 749 Z" fill="none" stroke="url(#gold-grad)" stroke-width="2.5" />
+    <path d="M 246 252 Q 500 180 754 252 L 754 740 Q 500 812 246 740 Z" fill="none" stroke="#C85828" stroke-width="1" opacity="0.75" />
+
+    
+    <path d="M 454 216 Q 500 205 546 216" fill="none" stroke="#C85828" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="500" cy="211" r="3.5" fill="#E3A84B" />
+
+    
+    <path d="M 192 612 Q 500 668 808 612 L 808 680 Q 500 736 192 680 Z" fill="#19100C" opacity="0.22" transform="translate(0, 5)" />
+    <path d="M 192 612 Q 500 668 808 612 L 808 678 Q 500 734 192 678 Z" fill="url(#ribbon-grad)" />
+    <path d="M 200 620 Q 500 674 800 620" fill="none" stroke="#F8D254" stroke-width="1.25" opacity="0.75" />
+    <path d="M 200 670 Q 500 724 800 670" fill="none" stroke="#F8D254" stroke-width="1.25" opacity="0.75" />
+  </g>
+
+  
+  <g id="icon">
+    
+    <circle cx="500" cy="472" r="126" fill="#FBF5E8" stroke="#D99B43" stroke-width="2" />
+    <circle cx="500" cy="472" r="118" fill="none" stroke="#C85828" stroke-width="1" stroke-dasharray="4 4" opacity="0.65" />
+
+    
+    <g stroke-linecap="round">
+      
+      <line x1="500" y1="398" x2="500" y2="366" stroke="#D96832" stroke-width="4.5" />
+      <line x1="464" y1="406" x2="447" y2="376" stroke="#D96832" stroke-width="4.5" />
+      <line x1="536" y1="406" x2="553" y2="376" stroke="#D96832" stroke-width="4.5" />
+      <line x1="434" y1="428" x2="408" y2="404" stroke="#D96832" stroke-width="4.5" />
+      <line x1="566" y1="428" x2="592" y2="404" stroke="#D96832" stroke-width="4.5" />
+      <line x1="416" y1="460" x2="385" y2="448" stroke="#D96832" stroke-width="4.5" />
+      <line x1="584" y1="460" x2="615" y2="448" stroke="#D96832" stroke-width="4.5" />
+
+      
+      <line x1="481" y1="401" x2="474" y2="380" stroke="#E8A23B" stroke-width="3" />
+      <line x1="519" y1="401" x2="526" y2="380" stroke="#E8A23B" stroke-width="3" />
+      <line x1="448" y1="416" x2="432" y2="397" stroke="#E8A23B" stroke-width="3" />
+      <line x1="552" y1="416" x2="568" y2="397" stroke="#E8A23B" stroke-width="3" />
+      <line x1="424" y1="443" x2="404" y2="430" stroke="#E8A23B" stroke-width="3" />
+      <line x1="576" y1="443" x2="596" y2="430" stroke="#E8A23B" stroke-width="3" />
+    </g>
+
+    
+    <g clip-path="url(#sunrise-medallion-clip)">
+      
+      <path d="M 432 490 A 68 68 0 0 1 568 490 Z" fill="url(#sun-grad)" />
+      
+      <path d="M 454 490 A 46 46 0 0 1 546 490 Z" fill="#FBE17D" opacity="0.45" />
+
+      
+      <path d="M 380 490 Q 440 480 500 490 T 620 490 L 620 508 L 380 508 Z" fill="#2B1C15" />
+      <path d="M 380 510 Q 440 500 500 510 T 620 510 L 620 528 L 380 528 Z" fill="#C85828" />
+      <path d="M 380 530 Q 440 520 500 530 T 620 530 L 620 552 L 380 552 Z" fill="#E39B3B" />
+      <path d="M 380 550 Q 440 542 500 550 T 620 550 L 620 600 L 380 600 Z" fill="#2B1C15" />
+    </g>
+  </g>
+
+  
+  <g id="label_text">
+    
+    <text font-family="&apos;Cinzel&apos;, serif" font-weight="700" font-size="68" letter-spacing="10" fill="#261812" text-rendering="geometricPrecision">
+      <textPath href="#solaris-arc" startOffset="50%" text-anchor="middle">SOLARIS</textPath>
+    </text>
+
+    
+    <text font-family="&apos;Montserrat&apos;, sans-serif" font-weight="700" font-size="33" letter-spacing="8" fill="#FFF8EC" text-rendering="geometricPrecision">
+      <textPath href="#coldbrew-arc" startOffset="50%" text-anchor="middle">COLD BREW</textPath>
+    </text>
+
+    
+    <text font-family="&apos;Montserrat&apos;, sans-serif" font-weight="600" font-size="14" letter-spacing="4.5" fill="#634535" text-rendering="geometricPrecision">
+      <textPath href="#subtext-arc" startOffset="50%" text-anchor="middle">SMALL BATCH • ROASTED DAILY</textPath>
+    </text>
+  </g>
+</svg>
